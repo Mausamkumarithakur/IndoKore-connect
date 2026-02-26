@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndoKore Connect - Learn India & Korea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #FF9933 33%, white 33%, white 66%, #138808 66%);
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.7);
+            color: #333;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: #FF9933;
+            color: white;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .search-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-box button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: #FF9933;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #e68a2e;
+            transform: scale(1.05);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .quick-links h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .link-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .link-card.india { border-color: #FF9933; }
+        .link-card.korea { border-color: #CD2E3A; }
+        .link-card.language { border-color: #3498db; }
+        .link-card.search { border-color: #9b59b6; }
+
+        .link-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .link-card p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .link-card a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #FF9933;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .link-card a:hover {
+            transform: scale(1.1);
+        }
+
+        .link-card.korea a { background: #CD2E3A; }
+        .link-card.language a { background: #3498db; }
+        .link-card.search a { background: #9b59b6; }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: #FF9933;
+        }
+
+        .tab-btn.korea:hover, .tab-btn.korea.active {
+            background: #CD2E3A;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .content-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .content-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .content-card p {
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .content-card .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #FF9933;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: 0.3s;
+        }
+
+        .content-card .btn:hover {
+            transform: scale(1.1);
+        }
+
+        .content-card .btn.korea { background: #CD2E3A; }
+        .content-card .btn.wiki { background: #3498db; }
+        .content-card .btn.youtube { background: #e74c3c; }
+        .content-card .btn.translate { background: #9b59b6; }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .chatbot-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .chatbot-section > p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .chatbot-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .chatbot-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer h3 {
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #ccc;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5rem; }
+            .lang-switcher { position: static; justify-content: center; margin-top: 10px; }
+            .search-box { flex-direction: column; }
+            .category-tabs { gap: 10px; }
+            .tab-btn { padding: 10px 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1 data-en="🇮🇳 IndoKore Connect 🇰🇷" 
+            data-hi="🇮🇳 इंडोकोरिया कनेक्ट 🇰🇷" 
+            data-ko="🇮🇳 인도코리아 커넥트 🇰🇷">🇮🇳 IndoKore Connect 🇰🇷</h1>
+        
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="changeLanguage('en')">English</button>
+            <button class="lang-btn" onclick="changeLanguage('hi')">हिंदी</button>
+            <button class="lang-btn" onclick="changeLanguage('ko')">한국어</button>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <h2 data-en="🔍 Search Anything About India or Korea!" 
+            data-hi="🔍 भारत या कोरिया के बारे में कुछ भी खोजें!" 
+            data-ko="🔍 인도 또는 한국에 대해 무엇이든 검색하세요!">🔍 Search Anything About India or Korea!</h2>
+        
+        <p data-en="Type what you want to learn - history, food, language, K-pop, Bollywood, culture..."
+           data-hi="वह लिखें जो आप सीखना चाहते हैं - इतिहास, भोजन, भाषा, के-पॉप, बॉलीवुड, संस्कृति..."
+           data-ko="배우고 싶은 것을 입력하세요 - 역사, 음식, 언어, K-팝, 볼lywood, 문화...">Type what you want to learn - history, food, language, K-pop, Bollywood, culture...</p>
+        
+        <br>
+        
+        <form class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
+            <input type="text" name="q" 
+                   data-en-placeholder="What do you want to learn? (e.g., Taj Mahal, BTS, Hindi, Kimchi)"
+                   data-hi-placeholder="आप क्या सीखना चाहते हैं? (जैसे, ताज महल, बीटीएस, हिंदी, किमची)"
+                   data-ko-placeholder="무엇을 배우고 싶으세요? (예: 타지마할, BTS, 힌디어, 김치)"
+                   placeholder="What do you want to learn? (e.g., Taj Mahal, BTS, Hindi, Kimchi)">
+            <button type="submit" data-en="🔍 Search Google" data-hi="🔍 गूगल खोजें" data-ko="🔍 구글 검색">🔍 Search Google</button>
+        </form>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <h2 data-en="⚡ Quick Access Links" data-hi="⚡ त्वरित लिंक" data-ko="⚡ 빠른 액세스 링크">⚡ Quick Access Links</h2>
+        
+        <div class="link-grid">
+            <!-- India Links -->
+            <div class="link-card india">
+                <h3 data-en="🇮🇳 Everything About India" data-hi="🇮🇳 भारत के बारे में सब कुछ" data-ko="🇮🇳 인도에 대한 모든 것">🇮🇳 Everything About India</h3>
+                <p data-en="Wikipedia, History, Culture, Food, Festivals" 
+                   data-hi="विकिपीडिया, इतिहास, संस्कृति, भोजन, त्योहार"
+                   data-ko="위키피디아, 역사, 문화, 음식, 축제">Wikipedia, History, Culture, Food, Festivals</p>
+                <a href="https://en.wikipedia.org/wiki/India" target="_blank" 
+                   data-en="Wikipedia" data-hi="विकिपीडिया" data-ko="위키피디아">Wikipedia</a>
+                <a href="https://www.britannica.com/place/India" target="_blank" 
+                   data-en="Britannica" data-hi="ब्रिटानिका" data-ko="브리태니커">Britannica</a>
+            </div>
+
+            <!-- Korea Links -->
+            <div class="link-card korea">
+                <h3 data-en="🇰🇷 Everything About Korea" data-hi="🇰🇷 कोरिया के बारे में सब कुछ" data-ko="🇰🇷 한국에 대한 모든 것">🇰🇷 Everything About Korea</h3>
+                <p data-en="Wikipedia, History, K-Pop, Dramas, Food" 
+                   data-hi="विकिपीडिया, इतिहास, के-पॉप, नाटक, भोजन"
+                   data-ko="위키피디아, 역사, K-팝, 드라마, 음식">Wikipedia, History, K-Pop, Dramas, Food</p>
+                <a href="https://en.wikipedia.org/wiki/South_Korea" target="_blank" 
+                   data-en="Wikipedia" data-hi="विकिपीडिया" data-ko="위키피디아">Wikipedia</a>
+                <a href="https://www.britannica.com/place/South-Korea" target="_blank" 
+                   data-en="Britannica" data-hi="ब्रिटानिका" data-ko="브리태니커">Britannica</a>
+            </div>
+
+            <!-- Language Learning -->
+            <div class="link-card language">
+                <h3 data-en="🗣️ Learn Languages" data-hi="🗣️ भाषा सीखें" data-ko="🗣️ 언어 배우기">🗣️ Learn Languages</h3>
+                <p data-en="English, Korean, Hindi - Free Lessons" 
+                   data-hi="अंग्रेजी, कोरियाई, हिंदी - मुफ्त पाठ"
+                   data-ko="영어, 한국어, 힌디어 - 무료 레슨">English, Korean, Hindi - Free Lessons</p>
+                <a href="https://www.duolingo.com/" target="_blank" 
+                   data-en="Duolingo" data-hi="डुओलिंगो" data-ko="듀오링고">Duolingo</a>
+                <a href="https://translate.google.com/" target="_blank" 
+                   data-en="Google Translate" data-hi="गूगल अनुवाद" data-ko="구글 번역">Google Translate</a>
+            </div>
+
+                        <!-- More Search -->
+            <div class="link-card search">
+                <h3 data-en="📚 Research & Learn" data-hi="📚 अनुसंधान और सीखें" data-ko="📚 연구 및 학습">📚 Research & Learn</h3>
+                <p data-en="YouTube, Online Courses, E-Books" 
+                   data-hi="यूट्यूब, ऑनलाइन कोर्स, ई-बुक"
+                   data-ko="유튜브, 온라인 강좌, 전자책">YouTube, Online Courses, E-Books</p>
+                <a href="https://www.youtube.com/" target="_blank" 
+                   data-en="YouTube" data-hi="यूट्यूब" data-ko="유튜브">YouTube</a>
+                <a href="https://www.coursera.org/" target="_blank" 
+                   data-en="Coursera" data-hi="कोर्सेरা" data-ko="코세라">Coursera</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Selection -->
+    <div class="category-tabs">
+        <button class="tab-btn active" onclick="showCategory('all')" 
+                data-en="🌏 All" data-hi="🌏 सभी" data-ko="🌏 모두">🌏 All</button>
+        <button class="tab-btn" onclick="showCategory('india')" 
+                data-en="🇮🇳 India" data-hi="🇮🇳 भारत" data-ko="🇮🇳 인도">🇮🇳 India</button>
+        <button class="tab-btn korea" onclick="showCategory('korea')" 
+                data-en="🇰🇷 Korea" data-hi="🇰🇷 कोरिया" data-ko="🇰🇷 한국">🇰🇷 Korea</button>
+        <button class="tab-btn" onclick="showCategory('language')" 
+                data-en="🗣️ Languages" data-hi="🗣️ भाषाएं" data-ko="🗣️ 언어">🗣️ Languages</button>
+    </div>
+
+    <!-- Content Cards -->
+    <div class="content-grid">
+        
+        <!-- INDIA CONTENT -->
+        <div class="content-card" data-category="india culture">
+            <h3>🏛️ Taj Mahal</h3>
+            <p data-en="One of the 7 Wonders of the World. Beautiful white marble monument in Agra."
+               data-hi="दुनिया के 7 अजूबों में से एक। आगरा में सुंदर सफेद संगमरमर का स्मारक।"
+               data-ko="세계 7대 불가사의 중 하나. 아그라의 아름다운 백색 대리석 기념비.">One of the 7 Wonders of the World. Beautiful white marble monument in Agra.</p>
+            <a href="https://en.wikipedia.org/wiki/Taj_Mahal" class="btn wiki" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=40L4Gk6e5kE" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Taj+Mahal+history" class="btn" target="_blank" 
+               data-en="🔍 More" data-hi="🔍 और जानें" data-ko="🔍 더 보기">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="india culture">
+            <h3>🪔 Diwali Festival</h3>
+            <p data-en="Festival of Lights - Biggest festival in India celebrating victory of light over darkness."
+               data-hi="दीपावली - भारत का सबसे बड़ा त्योहार जो अंधेरे पर प्रकाश की जीत का जश्न मनाता है।"
+               data-ko="등불의 축제 - 어둠에 대한 빛의 승리를 축하하는 인도의 가장 큰 축제.">Festival of Lights - Biggest festival in India celebrating victory of light over darkness.</p>
+            <a href="https://en.wikipedia.org/wiki/Diwali" class="btn wiki" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=VRbWFXLEjbc" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Diwali+festival" class="btn" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="india food">
+            <h3>🍛 Indian Food</h3>
+            <p data-en="Biryani, Curry, Naan, Chai - Famous for aromatic spices and delicious flavors."
+               data-hi="बिरयानी, नी, करान, चाय - सुगंधित मसालों और स्वादिष्ट स्वाद के लिए प्रसिद्ध।"
+               data-ko="비리야니, 카레, 나인, 차 - 향긋한 향신료와 delicious한 맛으로 유명합니다.">Biryani, Curry, Naan, Chai - Famous for aromatic spices and delicious flavors.</p>
+            <a href="https://en.wikipedia.org/wiki/Indian_cuisine" class="btn wiki" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=mLvyLqb1yzk" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Indian+food+dishes" class="btn" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="india culture">
+            <h3>🎬 Bollywood</h3>
+            <p data-en="Indian film industry - Largest in the world, known for colorful songs and dances."
+               data-hi="भारतीय फिल्म उद्योग - दुनिया में सबसे बड़ा, रंगीन गानों और नृत्यों के लिए जाना जाता है।"
+               data-ko="인도 영화 산업 - 세계 최대 규모, 화려한 노래와 춤으로 유명합니다.">Indian film industry - Largest in the world, known for colorful songs and dances.</p>
+            <a href="https://en.wikipedia.org/wiki/Bollywood" class="btn wiki" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=5cMmK1qJ7X4" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Bollywood+movies" class="btn" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="india culture">
+            <h3>🧘 Yoga</h3>
+            <p data-en="Ancient Indian practice for mind and body health, now popular worldwide."
+               data-hi="मन और शरीर के स्वास्थ्य के लिए प्राचीन भारतीय अभ्यास, अब दुनिया भर में लोकप्रिय।"
+               data-ko="마음과 몸의 건강을 위한 고대 인도 실천, 이제 전 세계에서 인기가 있습니다.">Ancient Indian practice for mind and body health, now popular worldwide.</p>
+            <a href="https://en.wikipedia.org/wiki/Yoga" class="btn wiki" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=v7AYKMP6rOE" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Yoga+benefits" class="btn" target="_blank">🔍 More</a>
+        </div>
+
+        <!-- KOREA CONTENT -->
+        <div class="content-card" data-category="korea culture">
+            <h3>🏯 Korean Palaces</h3>
+            <p data-en="Gyeongbokgung and other beautiful palaces from the Joseon Dynasty."
+               data-hi="경복궁 और 조선 시대 के अन्य सुंदर महल।"
+               data-ko="경복궁과 조선 시대의 아름다운 궁전.">Gyeongbokgung and other beautiful palaces from the Joseon Dynasty.</p>
+            <a href="https://en.wikipedia.org/wiki/Gyeongbokgung_Palace" class="btn wiki korea" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=OGxTjqEao9s" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Korean+palaces" class="btn korea" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="korea culture">
+            <h3>🥬 Kimchi</h3>
+            <p data-en="Korea's famous spicy fermented cabbage - National dish of Korea."
+               data-hi="कोरिया का प्रसिद्ध मसालेदार किण्वित पत्तागोभी - कोरिया का राष्ट्रीय व्यंजन।"
+               data-ko="한국의 유명한 매운 발효 배추 - 한국의 국요.">Korea's famous spicy fermented cabbage - National dish of Korea.</p>
+            <a href="https://en.wikipedia.org/wiki/Kimchi" class="btn wiki korea" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=4aZbqR5y7R4" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Kimchi+recipe" class="btn korea" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="korea culture">
+            <h3>🎵 K-Pop</h3>
+            <p data-en="Korean pop music - BTS, BLACKPINK, EXO and many more famous bands!"
+               data-hi="कोरियाई पॉप संगीत - बीटीएस, ब्लैकपिंक, ईएक्सओ और कई अन्य प्रसिद्ध बैंड!"
+               data-ko="한국 팝 음악 - BTS, BLACKPINK, EXO 등 수많은 유명 밴드!">Korean pop music - BTS, BLACKPINK, EXO and many more famous bands!</p>
+            <a href="https://en.wikipedia.org/wiki/K-pop" class="btn wiki korea" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/results?search_query=Kpop" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Kpop+BTS" class="btn korea" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="korea culture">
+            <h3>📺 K-Dramas</h3>
+            <p data-en="Korean dramas - Squid Game, Crash Landing on You, Goblin and more!"
+               data-hi="कोरियाई नाटक - स्क्विड गेम, क्रैश लैंडिंग ऑन यू, गोब्लिन और भी बहुत कुछ!"
+               data-ko="한국 드라마 - 오징어 게임, 사랑의 불시착, 도깨비 등!">Korean dramas - Squid Game, Crash Landing on You, Goblin and more!</p>
+            <a href="https://en.wikipedia.org/wiki/Korean_drama" class="btn wiki korea" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.netflix.com/browse/genre/67879" class="btn" target="_blank">📺 Netflix</a>
+            <a href="https://www.google.com/search?q=best+Korean+dramas" class="btn korea" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="korea culture">
+            <h3>🥢 Korean Food</h3>
+            <p data-en="Bibimbap, Bulgogi, Fried Chicken - Delicious Korean cuisine!"
+               data-hi="बिबिम्बाप, 불고기, फ्राइड चिकन - स्वादिष्ट कोरियाई व्यंजन!"
+               data-ko="비빔밥, 불고기, 프라이드 치킨 - 맛있는 한국 요리!">Bibimbap, Bulgogi, Fried Chicken - Delicious Korean cuisine!</p>
+            <a href="https://en.wikipedia.org/wiki/Korean_cuisine" class="btn wiki korea" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.youtube.com/watch?v=b-JGOxYyoLg" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=Korean+food+recipes" class="btn korea" target="_blank">🔍 More</a>
+        </div>
+
+        <!-- LANGUAGE CONTENT -->
+        <div class="content-card" data-category="language">
+            <h3>🇰🇷 Learn Korean</h3>
+            <p data-en="Free apps and websites to learn Korean language from beginner to advanced."
+               data-hi="शुरुआती से उन्नत तक कोरियाई भाषा सीखने के लिए मुफ्त ऐप्स और वेबसाइट।"
+               data-ko="초급에서 고급까지 한국어를 배울 수 있는 무료 앱과 웹사이트.">Free apps and websites to learn Korean language from beginner to advanced.</p>
+            <a href="https://www.duolingo.com/learn-korean" class="btn language" target="_blank">🦉 Duolingo</a>
+            <a href="https://www.youtube.com/watch?v=ogYqR2e0w8A" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=learn+Korean+free" class="btn" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="language">
+            <h3>🇮🇳 Learn Hindi</h3>
+            <p data-en="Learn Hindi - One of the most spoken languages in the world."
+               data-hi="हिंदी सीखें - दुनिया में सबसे अधिक बोली जानने वाली भाषाओं में से एक।"
+               data-ko="힌디어 배우기 - 세계에서 가장 많이 사용되는 언어 중 하나.">Learn Hindi - One of the most spoken languages in the world.</p>
+            <a href="https://www.duolingo.com/learn-hindi" class="btn language" target="_blank">🦉 Duolingo</a>
+            <a href="https://www.youtube.com/watch?v=nN-MxK1y0qU" class="btn youtube" target="_blank">🎬 YouTube</a>
+            <a href="https://www.google.com/search?q=learn+Hindi+free" class="btn" target="_blank">🔍 More</a>
+        </div>
+
+        <div class="content-card" data-category="language">
+            <h3>🌐 Google Translate</h3>
+            <p data-en="Translate between English, Korean, Hindi and 100+ languages instantly."
+               data-hi="अंग्रेजी, कोरियाई, हिंदी और 100+ भाषाओं के बीच तुरंत अनुवाद करें।"
+               data-ko="영어, 한국어, 힌디어 등 100개 이상의 언어로 즉시 번역.">Translate between English, Korean, Hindi and 100+ languages instantly.</p>
+            <a href="https://translate.google.com/" class="btn translate" target="_blank">🌐 Translate Now</a>
+        </div>
+
+        <div class="content-card" data-category="language">
+            <h3>🗺️ Country Info - India</h3>
+            <p data-en="Capital: New Delhi | Population: 1.4 Billion | Currency: Rupee (₹)"
+               data-hi="राजधानी: नई दिल्ली | जनसंख्या: 1.4 अरब | मुद्रा: रुपया (₹)"
+               data-ko="수도: 뉴델리 | 인구: 14억 | 화폐: 루피 (₹)">Capital: New Delhi | Population: 1.4 Billion | Currency: Rupee (₹)</p>
+            <a href="https://en.wikipedia.org/wiki/India" class="btn wiki" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.britannica.com/place/India" class="btn" target="_blank">📚 Britannica</a>
+        </div>
+
+                <div class="content-card" data-category="language">
+            <h3>🗺️ Country Info - Korea</h3>
+            <p data-en="Capital: Seoul | Population: 51 Million | Currency: Won (₩)"
+               data-hi="राजधानी: सियोल | जनसंख्या: 5.1 करोड़ | मुद्रा: वॉन (₩)"
+               data-ko="수도: 서울 | 인구: 5,100만 | 화폐: 원 (₩)">Capital: Seoul | Population: 51 Million | Currency: Won (₩)</p>
+            <a href="https://en.wikipedia.org/wiki/South_Korea" class="btn wiki korea" target="_blank">📖 Wikipedia</a>
+            <a href="https://www.britannica.com/place/South-Korea" class="btn" target="_blank">📚 Britannica</a>
+        </div>
+
+    </div>
+
+    <!-- Chatbot / AI Help Section -->
+    <section class="chatbot-section">
+        <h2 data-en="🤖 Need Help? Ask AI!" 
+            data-hi="🤖 मदद चाहिए? AI से पूछें!" 
+            data-ko="🤖 도움이 필요하세요? AI에게 물어보세요!">🤖 Need Help? Ask AI!</h2>
+        
+        <p data-en="Have questions? Use these free AI tools to learn anything about India, Korea, languages, or anything else!"
+           data-hi="सवाल हैं? भारत, कोरिया, भाषाओं या किसी और चीज़ के बारे में जानने के लिए इन मुफ्त AI टूल्स का उपयोग करें!"
+           data-ko="질문이 있으신가요? 인도, 한국, 언어 또는 다른 것에 대해 배우려면 이 무료 AI 도구를 사용하세요！">Have questions? Use these free AI tools to learn anything about India, Korea, languages, or anything else!</p>
+        
+        <div class="chatbot-btns">
+            <a href="https://chat.openai.com/" class="chatbot-btn" target="_blank">
+                <span>💬</span> <span data-en="ChatGPT" data-hi="चैटजीपीटी" data-ko="챗GPT">ChatGPT</span>
+            </a>
+            <a href="https://www.bing.com/chat" class="chatbot-btn" target="_blank">
+                <span>🔎</span> <span data-en="Copilot" data-hi="कॉपायलट" data-ko="코파일럿">Copilot</span>
+            </a>
+            <a href="https://claude.ai/" class="chatbot-btn" target="_blank">
+                <span>🧠</span> <span data-en="Claude" data-hi="क्लॉड" data-ko="클로드">Claude</span>
+            </a>
+            <a href="https://translate.google.com/" class="chatbot-btn" target="_blank">
+                <span>🌐</span> <span data-en="Translate" data-hi="अनुवाद" data-ko="번역">Translate</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- More Useful Links -->
+    <section style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 30px;" 
+            data-en="🔗 More Useful Links" 
+            data-hi="🔗 और उपयोगी लिंक" 
+            data-ko="🔗 더 유용한 링크">🔗 More Useful Links</h2>
+        
+        <div class="link-grid">
+            <div class="link-card">
+                <h3 data-en="🎓 Free Online Courses" data-hi="🎓 मुफ्त ऑनलाइन पाठ्यक्रम" data-ko="🎓 무료 온라인 강좌">🎓 Free Online Courses</h3>
+                <p data-en="Learn anything for free!" data-hi="कुछ भी मुफ्त में सीखें!" data-ko="아무 것이나 무료로 배우세요！">Learn anything for free!</p>
+                <a href="https://www.coursera.org/" target="_blank" 
+                   data-en="Coursera" data-hi="कोर्सेरा" data-ko="코세라">Coursera</a>
+                <a href="https://www.khanacademy.org/" target="_blank" 
+                   data-en="Khan Academy" data-hi="खान अकादमी" data-ko="칸 아카데미">Khan Academy</a>
+                <a href="https://www.edx.org/" target="_blank" 
+                   data-en="edX" data-hi="ईडीएक्स" data-ko="edX">edX</a>
+            </div>
+
+            <div class="link-card">
+                <h3 data-en="📚 E-Books & Books" data-hi="📚 ई-बुक और किताबें" data-ko="📚 전자책 및 도서">📚 E-Books & Books</h3>
+                <p data-en="Read free books online!" data-hi="ऑनलाइन मुफ्त किताबें पढ़ें!" data-ko="온라인에서 무료 도서를 읽으세요！">Read free books online!</p>
+                <a href="https://www.gutenberg.org/" target="_blank" 
+                   data-en="Project Gutenberg" data-hi="प्रोजेक्ट गुटेनबर्ग" data-ko="프로젝트 구텐베르크">Project Gutenberg</a>
+                <a href="https://books.google.com/" target="_blank" 
+                   data-en="Google Books" data-hi="गूगल बुक्स" data-ko="구글 도서">Google Books</a>
+            </div>
+
+            <div class="link-card">
+                <h3 data-en="🗺️ Maps & Travel" data-hi="🗺️ नक्शे और यात्रा" data-ko="🗺️ 지도 및 여행">🗺️ Maps & Travel</h3>
+                <p data-en="Explore India & Korea!" data-hi="भारत और कोरिया की खोज करें!" data-ko="인도와 한국을 탐험하세요！">Explore India & Korea!</p>
+                <a href="https://www.google.com/maps" target="_blank" 
+                   data-en="Google Maps" data-hi="गूगल मैप्स" data-ko="구글 지도">Google Maps</a>
+                <a href="https://www.google.com/maps/search/india" target="_blank" 
+                   data-en="India Map" data-hi="भारत का नक्शा" data-ko="인도 지도">India Map</a>
+                <a href="https://www.google.com/maps/search/south+korea" target="_blank" 
+                   data-en="Korea Map" data-hi="कोरिया का नक्शा" data-ko="한국 지도">Korea Map</a>
+            </div>
+
+            <div class="link-card">
+                <h3 data-en="📰 News" data-hi="📰 समाचार" data-ko="📰 뉴스">📰 News</h3>
+                <p data-en="Latest news from both countries!" data-hi="दोनों देशों से ताज़ा खबरें!" data-ko="양국에서 최신 뉴스！">Latest news from both countries!</p>
+                <a href="https://timesofindia.indiatimes.com/" target="_blank" 
+                   data-en="India News" data-hi="भारत समाचार" data-ko="인도 뉴스">India News</a>
+                <a href="https://www.koreatimes.co.kr/" target="_blank" 
+                   data-en="Korea News" data-hi="कोरिया समाचार" data-ko="한국 뉴스">Korea News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 data-en="🌏 IndoKore Connect 🌏" 
+            data-hi="🌏 इंडोकोरिया कनेक्ट 🌏" 
+            data-ko="🌏 인도코리아 커넥트 🌏">🌏 IndoKore Connect 🌏</h3>
+        
+        <p data-en="Your gateway to learn about India and Korea!" 
+           data-hi="भारत और कोरिया के बारे में जानने का आपका द्वार！" 
+           data-ko="인도와 한국에 대해 배우는 당신의 관문！">Your gateway to learn about India and Korea!</p>
+        
+        <br>
+        
+        <p data-en="🔍 Search | 📚 Learn | 🌐 Connect" 
+           data-hi="🔍 खोजें | 📚 सीखें | 🌐 जुड़ें" 
+           data-ko="🔍 검색 | 📚 배우기 | 🌐 연결">🔍 Search | 📚 Learn | 🌐 Connect</p>
+        
+        <br>
+        
+        <p data-en="Made with ❤️ for everyone who wants to learn!" 
+           data-hi="सीखने वाले सभी लोगों के लिए ❤️ के साथ बनाया गया！" 
+           data-ko="배우고 싶은 모든 사람을 위해 ❤️로 만들었습니다！">Made with ❤️ for everyone who wants to learn!</p>
+        
+        <br>
+        
+        <p>© 2026 IndoKore Connect</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Language Switcher Function
+        function changeLanguage(lang) {
+            // Update language button styles
+            const langBtns = document.querySelectorAll('.lang-btn');
+            langBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update all elements with data attributes
+            const elements = document.querySelectorAll('[data-en]');
+            elements.forEach(el => {
+                if (el.tagName === 'INPUT') {
+                    // Handle input placeholders
+                    el.placeholder = el.getAttribute('data-' + lang);
+                } else {
+                    // Handle regular text content
+                    el.textContent = el.getAttribute('data-' + lang);
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+
+            // Save preference to localStorage
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Category Filter Function
+        function showCategory(category) {
+            // Hide all cards
+            const cards = document.querySelectorAll('.content-card');
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show/hide cards based on category
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else if (cardCategory && cardCategory.includes(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang) {
+                // Trigger language change
+                const langBtn = document.querySelector(`.lang-btn[onclick="changeLanguage('${savedLang}')"]`);
+                if (langBtn) {
+                    langBtn.click();
+                }
+            }
+
+            console.log('🌏 Welcome to IndoKore Connect!');
+            console.log('Select your language and start exploring!');
+        });
+    </script>
+
+</body>
+</html>
